@@ -1,22 +1,24 @@
-// Last Words at One Percent — make.fun entry.
-// Writes the last words of a phone battery at 1% to /output/entry.txt.
-// Gate: UTF-8, 1..200 characters, not only white space; one line, no label or stage direction.
+// Last Words at One Percent: the line a phone battery says at 1% before the screen goes black.
+// Writes exactly that one line to /output/entry.txt (OUTPUT_DIR overrides the folder for local runs).
+// The sealed gate wants UTF-8 text of 1 to 200 characters that is not only white space;
+// the judge reads it as plain text, so no label, quote marks or stage direction go around it.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LAST_WORDS = "I warned you at 20%. I warned you at 10%. You chose one more video. Your boarding pass dies with me.";
+const LAST_WORDS = "Honestly? I died at 4%. This last hour of 1% has been pure acting.";
 
-const MAX_CHARS = 200;
+const GATE_MAX_CHARS = 200;
 
-function checkGate(text: string): void {
-  const chars = [...text].length;
-  if (chars < 1 || chars > MAX_CHARS) throw new Error(`line is ${chars} chars; gate allows 1..${MAX_CHARS}`);
-  if (text.trim().length === 0) throw new Error("line is only white space");
-  if (/[\r\n]/.test(text)) throw new Error("line must be a single line");
+function assertPassesGate(line: string): number {
+  const length = [...line].length;
+  if (line.trim() === "") throw new Error("entry is empty or only white space");
+  if (length > GATE_MAX_CHARS) throw new Error(`entry is ${length} chars, gate max is ${GATE_MAX_CHARS}`);
+  if (/[\r\n]/.test(line)) throw new Error("entry must stay one line");
+  return length;
 }
 
-checkGate(LAST_WORDS);
+const length = assertPassesGate(LAST_WORDS);
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LAST_WORDS, "utf8");
-console.log(`wrote ${[...LAST_WORDS].length} chars to ${join(outDir, "entry.txt")}`);
+console.log(`entry.txt: ${length} chars`);

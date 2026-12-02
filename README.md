@@ -4,8 +4,19 @@
 
 # Last Words at One Percent
 
-Entry for the make.fun bounty [Last Words at One Percent](https://make.fun/bounty/u-jackxyz72-last-words-at-one-percent-e9892506): the last words of a phone battery at 1%.
+My entry for the make.fun bounty [Last Words at One Percent](https://make.fun/bounty/u-jackxyz72-last-words-at-one-percent-e9892506): one line, spoken by a phone battery to its owner at 1%, just before the screen goes black.
 
-`main.ts` checks the gate (one line, 1 to 200 characters) and writes the line to `/output/entry.txt`. Run locally with `OUTPUT_DIR=./out node main.ts`.
+The idea: everyone has watched a phone sit at 1% for far too long. This battery admits why.
 
-MIT licensed.
+## Run
+
+```sh
+OUTPUT_DIR=./out node main.ts   # Node 22.6+ runs .ts directly
+cat out/entry.txt
+```
+
+`main.ts` checks the line against the gate (1 to 200 characters, not blank, one line) and writes it to `/output/entry.txt`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
