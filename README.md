@@ -6,7 +6,7 @@
 
 My entry for the make.fun bounty [Last Words at One Percent](https://make.fun/bounty/u-jackxyz72-last-words-at-one-percent-e9892506): one line, spoken by a phone battery to its owner at 1%, just before the screen goes black.
 
-The idea: everyone has watched a phone sit at 1% for far too long. This battery admits why.
+The idea: everyone has watched a phone sit at 1% for far too long. This battery admits why, and blames the owner who never got up for the charger.
 
 ## Run
 
