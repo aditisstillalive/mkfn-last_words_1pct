@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LAST_WORDS = "I warned you at 20%. I warned you at 10%. Your boarding pass dies with me.";
+const LAST_WORDS = "I warned you at 20%. I warned you at 10%. You chose one more video. Your boarding pass dies with me.";
 
 const MAX_CHARS = 200;
 
