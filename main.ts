@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LAST_WORDS = "You never got up for the charger, so I'll confess: I died at 4%. This whole hour at 1% was acting.";
+const LAST_WORDS = "You never got up for the charger, so I'll confess: I died at 4%. This whole hour at 1% was my death scene.";
 
 const GATE_MAX_CHARS = 200;
 
